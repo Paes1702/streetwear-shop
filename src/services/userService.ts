@@ -7,11 +7,12 @@ const SALT_ROUNDS = 12
 
 export async function createUser(data: { name: string; email: string; password: string }) {
   await connectDB()
-  const existing = await UserModel.findOne({ email: data.email.toLowerCase() })
+  const email = data.email.toLowerCase()
+  const existing = await UserModel.findOne({ email })
   if (existing) throw new Error('Email already registered')
 
   const hashed = await bcrypt.hash(data.password, SALT_ROUNDS)
-  const user = await UserModel.create({ ...data, password: hashed })
+  const user = await UserModel.create({ ...data, email, password: hashed })
 
   return { id: user._id, name: user.name, email: user.email, role: user.role }
 }

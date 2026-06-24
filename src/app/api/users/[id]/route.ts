@@ -62,6 +62,7 @@ export async function PUT(request: NextRequest, { params }: { params: Promise<{ 
     }
 
     const user = await updateUser(id, rest)
+    if (!user) return NextResponse.json({ error: 'User not found' }, { status: 404 })
     return NextResponse.json({ data: user })
   } catch (error) {
     logger.error({ error }, 'Failed to update user')

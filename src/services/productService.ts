@@ -64,7 +64,10 @@ export async function getProductById(id: string) {
 export async function createProduct(data: Record<string, unknown>) {
   await connectDB()
   const slug = slugify(data.name as string)
-  return ProductModel.create({ ...data, slug })
+  const doc = await ProductModel.create({ ...data, slug })
+  const obj = doc.toObject()
+  delete obj.__v
+  return obj
 }
 
 export async function updateProduct(id: string, data: Record<string, unknown>) {
