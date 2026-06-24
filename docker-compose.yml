@@ -1,0 +1,33 @@
+version: '3.8'
+
+services:
+  mongo:
+    image: mongo:7
+    container_name: streetwear-mongo
+    restart: unless-stopped
+    ports:
+      - '27017:27017'
+    volumes:
+      - ./data/mongo:/data/db
+    environment:
+      MONGO_INITDB_DATABASE: streetwear-shop
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: dev
+    container_name: streetwear-app
+    restart: unless-stopped
+    ports:
+      - '3000:3000'
+    volumes:
+      - ./src:/app/src
+      - ./public:/app/public
+    env_file:
+      - .env.local
+    environment:
+      - NODE_ENV=development
+      - MONGODB_URI=mongodb://mongo:27017/streetwear-shop
+    depends_on:
+      - mongo
