@@ -40,3 +40,10 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# project specific
+.env.local
+.env.*.local
+data/
+public/uploads/*
+!public/uploads/.gitkeep
